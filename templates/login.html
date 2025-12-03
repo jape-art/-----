@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佩佩聊天室 - 登录</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- 引入Font Awesome用于图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <h1>佩佩聊天室</h1>
+            {% if error %}
+            <div class="error-message">{{ error }}</div>
+            {% endif %}
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="nickname">昵称</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" id="nickname" name="nickname" placeholder="请输入昵称" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="server">服务器</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-server"></i></span>
+                        <select id="server" name="server" required>
+                            <option value="">请选择服务器</option>
+                            {% for server in servers %}
+                            <option value="{{ server.url }}">{{ server.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="login-btn">登录</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+    <script>
+        // 添加输入框焦点效果
+        $(document).ready(function() {
+            $('.form-group input, .form-group select').focus(function() {
+                $(this).parent().find('.input-icon').css('color', '#667eea');
+            });
+            
+            $('.form-group input, .form-group select').blur(function() {
+                $(this).parent().find('.input-icon').css('color', '#999');
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#login-form').submit(function(e) {
+                e.preventDefault();
+                
+                const nickname = $('#nickname').val().trim();
+                const password = $('#password').val();
+                const serverUrl = $('#server').val();
+                
+                $.ajax({
+                    url: '/validate_login',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        nickname: nickname,
+                        password: password,
+                        server_url: serverUrl
+                    }),
+                    success: function(response) {
+                        if (response.success) {
+                            // 登录成功，跳转到聊天室
+                            window.location.href = `/chat?nickname=${encodeURIComponent(response.nickname)}`;
+                        } else {
+                            // 显示错误信息
+                            $('.error-message').remove();
+                            $('.login-box').prepend('<div class="error-message">' + response.message + '</div>');
+                        }
+                    },
+                    error: function() {
+                        $('.error-message').remove();
+                        $('.login-box').prepend('<div class="error-message">登录失败，请重试</div>');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

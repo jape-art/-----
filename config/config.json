@@ -1,0 +1,7 @@
+{
+    "servers": [
+        {"name": "本地服务器", "url": "ws://localhost:5000/chat"},
+        {"name": "测试服务器", "url": "ws://test-server:5000/chat"},
+        {"name": "公网服务器", "url": "http://1ofos8bqv3qc.ngrok.xiaomiqiu123.top/chat"}
+    ]
+}

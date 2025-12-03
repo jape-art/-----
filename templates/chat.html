@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>佩佩聊天室</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- 引入Font Awesome用于图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-main-container">
+        <!-- 左侧在线用户列表 -->
+        <div class="online-users">
+            <div class="online-users-header">
+                <h3><i class="fas fa-users"></i> 在线用户</h3>
+                <span id="online-count" class="online-count">0</span>
+            </div>
+            <div class="online-users-list" id="online-users-list">
+                <!-- 在线用户将在这里动态显示 -->
+            </div>
+        </div>
+        
+        <!-- 右侧聊天区域 -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2><i class="fas fa-comment-dots"></i> 佩佩聊天室</h2>
+                <div class="user-info">
+                    <div class="user-avatar-header">
+                        {{ nickname[0].upper() }}
+                    </div>
+                    <span>{{ nickname }}</span>
+                    <button id="logout-btn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> 退出</button>
+                </div>
+            </div>
+        
+        <div class="chat-messages" id="message-container">
+            <!-- 消息将在这里动态显示 -->
+            <div class="system-message">欢迎来到佩佩聊天室！</div>
+        </div>
+        
+        <div class="chat-input-area">
+            <div class="emoji-picker" id="emoji-picker">
+                <div class="emoji-list">
+                    <!-- 将每个emoji包装在span标签中，方便点击和样式控制 -->
+                    <span class="emoji-item">😀</span>
+                    <span class="emoji-item">😃</span>
+                    <span class="emoji-item">😄</span>
+                    <span class="emoji-item">😁</span>
+                    <span class="emoji-item">😆</span>
+                    <span class="emoji-item">😅</span>
+                    <span class="emoji-item">😂</span>
+                    <span class="emoji-item">🤣</span>
+                    <span class="emoji-item">🥲</span>
+                    <span class="emoji-item">☺️</span>
+                    <span class="emoji-item">😊</span>
+                    <span class="emoji-item">😇</span>
+                    <span class="emoji-item">🙂</span>
+                    <span class="emoji-item">🙃</span>
+                    <span class="emoji-item">😉</span>
+                    <span class="emoji-item">😌</span>
+                    <span class="emoji-item">😍</span>
+                    <span class="emoji-item">🥰</span>
+                    <span class="emoji-item">😘</span>
+                    <span class="emoji-item">😗</span>
+                    <span class="emoji-item">😙</span>
+                    <span class="emoji-item">😚</span>
+                    <span class="emoji-item">😋</span>
+                    <span class="emoji-item">😛</span>
+                    <span class="emoji-item">😝</span>
+                    <span class="emoji-item">😜</span>
+                    <span class="emoji-item">🤪</span>
+                    <span class="emoji-item">🤨</span>
+                    <span class="emoji-item">🧐</span>
+                    <span class="emoji-item">🤓</span>
+                    <span class="emoji-item">😎</span>
+                    <span class="emoji-item">🥸</span>
+                    <span class="emoji-item">🤩</span>
+                    <span class="emoji-item">🥳</span>
+                    <span class="emoji-item">😏</span>
+                    <span class="emoji-item">😒</span>
+                    <span class="emoji-item">😞</span>
+                    <span class="emoji-item">😔</span>
+                    <span class="emoji-item">😟</span>
+                    <span class="emoji-item">😕</span>
+                    <span class="emoji-item">🙁</span>
+                    <span class="emoji-item">☹️</span>
+                    <span class="emoji-item">😣</span>
+                    <span class="emoji-item">😖</span>
+                    <span class="emoji-item">😫</span>
+                    <span class="emoji-item">😩</span>
+                    <span class="emoji-item">🥺</span>
+                    <span class="emoji-item">😢</span>
+                    <span class="emoji-item">😭</span>
+                    <span class="emoji-item">😤</span>
+                    <span class="emoji-item">😠</span>
+                    <span class="emoji-item">😡</span>
+                    <span class="emoji-item">🤬</span>
+                    <span class="emoji-item">🤯</span>
+                    <span class="emoji-item">😳</span>
+                    <span class="emoji-item">🥵</span>
+                    <span class="emoji-item">🥶</span>
+                    <span class="emoji-item">😱</span>
+                    <span class="emoji-item">😨</span>
+                    <span class="emoji-item">😰</span>
+                    <span class="emoji-item">😥</span>
+                    <span class="emoji-item">😓</span>
+                    <span class="emoji-item">🤗</span>
+                    <span class="emoji-item">🤔</span>
+                    <span class="emoji-item">🤭</span>
+                    <span class="emoji-item">🤫</span>
+                    <span class="emoji-item">🤥</span>
+                    <span class="emoji-item">😶</span>
+                    <span class="emoji-item">😐</span>
+                    <span class="emoji-item">😑</span>
+                    <span class="emoji-item">😬</span>
+                    <span class="emoji-item">🙄</span>
+                    <span class="emoji-item">😯</span>
+                    <span class="emoji-item">😦</span>
+                    <span class="emoji-item">😧</span>
+                    <span class="emoji-item">😮</span>
+                    <span class="emoji-item">😲</span>
+                    <span class="emoji-item">🥱</span>
+                    <span class="emoji-item">😴</span>
+                    <span class="emoji-item">🤤</span>
+                    <span class="emoji-item">😪</span>
+                    <span class="emoji-item">😵</span>
+                    <span class="emoji-item">🤐</span>
+                    <span class="emoji-item">🥴</span>
+                    <span class="emoji-item">🤢</span>
+                    <span class="emoji-item">🤮</span>
+                    <span class="emoji-item">🤧</span>
+                    <span class="emoji-item">😷</span>
+                    <span class="emoji-item">🤒</span>
+                    <span class="emoji-item">🤕</span>
+                    <span class="emoji-item">🤑</span>
+                    <span class="emoji-item">🤠</span>
+                    <span class="emoji-item">😈</span>
+                    <span class="emoji-item">👿</span>
+                    <span class="emoji-item">👹</span>
+                    <span class="emoji-item">👺</span>
+                    <span class="emoji-item">🤡</span>
+                    <span class="emoji-item">💩</span>
+                    <span class="emoji-item">👻</span>
+                    <span class="emoji-item">💀</span>
+                    <span class="emoji-item">☠️</span>
+                    <span class="emoji-item">👽</span>
+                    <span class="emoji-item">👾</span>
+                    <span class="emoji-item">🤖</span>
+                    <span class="emoji-item">🎃</span>
+                    <span class="emoji-item">😺</span>
+                    <span class="emoji-item">😸</span>
+                    <span class="emoji-item">😹</span>
+                    <span class="emoji-item">😻</span>
+                    <span class="emoji-item">😼</span>
+                    <span class="emoji-item">😽</span>
+                    <span class="emoji-item">🙀</span>
+                    <span class="emoji-item">😿</span>
+                    <span class="emoji-item">😾</span>
+                </div>
+            </div>
+            
+            <div class="input-tools">
+                <button id="emoji-btn" class="tool-btn"><i class="far fa-smile"></i> 表情</button>
+                <button id="history-btn" class="tool-btn"><i class="fas fa-history"></i> 历史</button>
+            </div>
+            
+            <div class="input-container">
+                <input type="text" id="message-input" placeholder="输入消息..." maxlength="500">
+                <button id="send-btn" class="send-btn"><i class="fas fa-paper-plane"></i> 发送</button>
+            </div>
+            
+            <div class="quick-commands">
+                <span class="quick-commands-label"><i class="fas fa-bolt"></i> 快捷命令：</span>
+                <button class="quick-cmd" data-cmd="@成小理"><i class="fas fa-robot"></i> @成小理</button>
+                <button class="quick-cmd" data-cmd="@音乐一下"><i class="fas fa-music"></i> @音乐</button>
+                <button class="quick-cmd" data-cmd="@电影"><i class="fas fa-film"></i> @电影</button>
+                <button class="quick-cmd" data-cmd="@天气"><i class="fas fa-cloud-sun"></i> @天气</button>
+                <button class="quick-cmd" data-cmd="@新闻"><i class="fas fa-newspaper"></i> @新闻</button>
+                <button class="quick-cmd" data-cmd="@小视频"><i class="fas fa-video"></i> @视频</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/jquery-3.7.1.min.js') }}"></script>
+    <script>
+        const nickname = '{{ nickname }}';
+        let messageInterval;
+        let usersInterval;
+        let lastMessagesCount = 0;
+        
+        $(document).ready(function() {
+            // 加载历史消息
+            loadMessages();
+            
+            // 定时获取新消息，降低刷新频率
+            messageInterval = setInterval(loadMessages, 3000);
+            
+            // 发送消息
+            $('#send-btn').click(sendMessage);
+            $('#message-input').keypress(function(e) {
+                if (e.which === 13) { // Enter键
+                    sendMessage();
+                }
+            });
+            
+            // 显示/隐藏emoji选择器
+            $('#emoji-btn').click(function() {
+                $('#emoji-picker').toggle();
+            });
+            
+            // 点击emoji插入到输入框
+            $('.emoji-item').click(function() {
+                const emoji = $(this).text();
+                $('#message-input').val($('#message-input').val() + emoji).focus();
+                // 添加选中动画
+                $(this).animate({ scale: 0.8 }, 100).animate({ scale: 1 }, 100);
+            });
+            
+            // 点击页面其他地方关闭emoji选择器
+            $(document).click(function(e) {
+                if (!$(e.target).closest('#emoji-picker, #emoji-btn').length) {
+                    $('#emoji-picker').hide();
+                }
+            });
+            
+            // 历史记录按钮
+            $('#history-btn').click(function() {
+                $.ajax({
+                    url: '/api/get_history',
+                    type: 'GET',
+                    success: function(response) {
+                        alert(response.message);
+                    }
+                });
+            });
+            
+            // 快捷命令
+            $('.quick-cmd').click(function() {
+                const cmd = $(this).data('cmd');
+                $('#message-input').val(cmd + ' ').focus();
+            });
+            
+            // 退出登录
+            $('#logout-btn').click(function() {
+                clearInterval(messageInterval);
+                clearInterval(usersInterval);
+                // 发送退出请求
+                $.ajax({
+                    url: '/api/logout',
+                    type: 'POST',
+                    success: function() {
+                        window.location.href = '/';
+                    },
+                    complete: function() {
+                        window.location.href = '/';
+                    }
+                });
+            });
+        
+            // 定时获取在线用户列表
+            updateOnlineUsers();
+            usersInterval = setInterval(updateOnlineUsers, 5000);
+        });
+        
+        function sendMessage() {
+            const message = $('#message-input').val().trim();
+            if (!message) return;
+            
+            $.ajax({
+                url: '/api/send_message',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    nickname: nickname,
+                    message: message
+                }),
+                success: function(response) {
+                    if (response.success) {
+                        $('#message-input').val('');
+                        
+                        // 立即加载新消息
+                        loadMessages();
+                        
+                        // 如果是AI请求，启动SSE连接获取AI回复
+                        if (response.is_ai_request) {
+                            startAIChatStream(message, nickname);
+                        }
+                    }
+                }
+            });
+        }
+        
+        function startAIChatStream(message, nickname) {
+            // 创建AI回复的占位元素
+            const messageContainer = $('#message-container');
+            const aiMessageId = 'ai-response-' + Date.now();
+            const aiMessageElement = $(`
+                <div class="message other-message" id="${aiMessageId}">
+                    <div class="message-header">
+                        <div class="message-avatar">成</div>
+                        <span class="nickname">成小理</span>
+                        <span class="time">${new Date().toLocaleTimeString('zh-CN', {hour: '2-digit', minute:'2-digit', second:'2-digit'})}</span>
+                    </div>
+                    <div class="message-content ai-typing">
+                        <span class="typing-indicator">🤔 正在思考...</span>
+                    </div>
+                </div>
+            `);
+            messageContainer.append(aiMessageElement);
+            messageContainer.scrollTop(messageContainer.prop('scrollHeight'));
+            
+            // 创建SSE连接
+            const eventSource = new EventSource(`/api/ai_chat_stream?message=${encodeURIComponent(message)}&nickname=${encodeURIComponent(nickname)}`);
+            
+            eventSource.onmessage = function(event) {
+                try {
+                    const aiResponse = JSON.parse(event.data);
+                    const aiMessageElement = $(`#${aiMessageId}`);
+                    
+                    // 更新消息内容，移除打字指示器
+                    // 检查消息内容是否包含视频、音频或iframe标签
+                    let aiMessageContent;
+                    if (aiResponse.message.includes('<iframe') || aiResponse.message.includes('<audio') || aiResponse.message.includes('<video') || aiResponse.message.includes('music-player') || aiResponse.message.includes('video-card')) {
+                        // 如果包含iframe、audio、video标签或music-player、video-card类，直接使用原始HTML
+                        aiMessageContent = aiResponse.message;
+                    } else {
+                        // 否则转义HTML
+                        aiMessageContent = escapeHtml(aiResponse.message);
+                    }
+                    aiMessageElement.find('.message-content').html(aiMessageContent);
+                    aiMessageElement.find('.time').text(aiResponse.time);
+                    
+                    // 滚动到底部
+                    messageContainer.scrollTop(messageContainer.prop('scrollHeight'));
+                } catch (error) {
+                    console.error('Error parsing SSE data:', error);
+                }
+            };
+            
+            eventSource.onerror = function(error) {
+                console.error('SSE connection error:', error);
+                eventSource.close();
+                
+                // 显示错误消息
+                const aiMessageElement = $(`#${aiMessageId}`);
+                aiMessageElement.find('.message-content').html('抱歉，AI回复出错，请稍后重试。');
+            };
+            
+            eventSource.onclose = function() {
+                console.log('SSE connection closed');
+                // 连接关闭时，重新加载消息以确保聊天历史同步
+                setTimeout(loadMessages, 1000);
+            };
+        }
+        
+        function loadMessages() {
+            $.ajax({
+                url: '/api/get_messages',
+                type: 'GET',
+                cache: false,
+                timeout: 5000,
+                success: function(response) {
+                    const messageContainer = $('#message-container');
+                    
+                    // 简单的消息数量比较来判断是否需要更新
+                    if (response.messages.length !== lastMessagesCount) {
+                        // 只在消息数量有变化时更新UI
+                        messageContainer.empty();
+                        
+                        response.messages.forEach(function(msg) {
+                            const messageElement = $('<div class="message"></div>');
+                            const isOwnMessage = msg.nickname === nickname;
+                            const avatarText = msg.nickname[0].toUpperCase();
+                             // 使用JavaScript的toUpperCase()方法转换首字母为大写
+                            
+                            messageElement.addClass(isOwnMessage ? 'own-message' : 'other-message');
+                            // 检查消息内容是否包含视频、音频或iframe标签
+                            let messageContent;
+                            if (msg.message.includes('<iframe') || msg.message.includes('<audio') || msg.message.includes('<video') || msg.message.includes('music-player') || msg.message.includes('video-card')) {
+                                // 如果包含iframe、audio、video标签或music-player、video-card类，直接使用原始HTML
+                                messageContent = msg.message;
+                            } else {
+                                // 否则转义HTML
+                                messageContent = escapeHtml(msg.message);
+                            }
+                            
+                            messageElement.html(`
+                                <div class="message-header">
+                                    <div class="message-avatar">${avatarText}</div>
+                                    <span class="nickname">${escapeHtml(msg.nickname)}</span>
+                                    <span class="time">${msg.time}</span>
+                                </div>
+                                <div class="message-content">${messageContent}</div>
+                            `);
+                            
+                            messageContainer.append(messageElement);
+                        });
+                        
+                        // 滚动到底部
+                        messageContainer.scrollTop(messageContainer.prop('scrollHeight'));
+                        
+                        // 更新消息数量
+                        lastMessagesCount = response.messages.length;
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.log('Error loading messages:', error);
+                    // 出错时不做处理，避免闪烁
+                }
+            });
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function updateOnlineUsers() {
+            const usersList = $('#online-users-list');
+            // 先清空用户列表，无论请求成功还是失败
+            usersList.empty();
+            
+            $.ajax({
+                url: '/api/get_online_users',
+                type: 'GET',
+                cache: false,
+                timeout: 5000,
+                success: function(response) {
+                    // 更新在线用户数量
+                    $('#online-count').text(response.users.length);
+                    
+                    // 添加在线用户
+                    response.users.forEach(function(user) {
+                        const userElement = $('<div class="online-user"></div>');
+                        const isCurrentUser = user.nickname === nickname;
+                        
+                        userElement.html(`
+                            <div class="user-avatar">${user.avatar}</div>
+                            <span class="user-nickname ${isCurrentUser ? 'current-user' : ''}">
+                                ${escapeHtml(user.nickname)}${isCurrentUser ? ' (我)' : ''}
+                            </span>
+                            <div class="online-indicator"></div>
+                        `);
+                        
+                        usersList.append(userElement);
+                    });
+                },
+                error: function(xhr, status, error) {
+                    console.log('Error loading online users:', error);
+                    // 请求失败时，显示0个在线用户
+                    $('#online-count').text('0');
+                }
+            });
+        }
+        
+        // 页面关闭或刷新时，尝试发送退出请求
+        window.addEventListener('beforeunload', function() {
+            $.ajax({
+                url: '/api/logout',
+                type: 'POST',
+                async: false // 同步请求，确保在页面关闭前发送
+            });
+        });
+    </script>
+</body>
+</html>
