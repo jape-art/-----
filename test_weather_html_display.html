@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Card Test</title>
+    <style>
+        .weather-container {
+            max-width: 350px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Weather Card Test</h1>
+    <div id="test-area"></div>
+    <button onclick="testWeatherHTML()">Test Weather HTML</button>
+    
+    <script>
+        function testWeatherHTML() {
+            const testArea = document.getElementById('test-area');
+            
+            // 使用与服务器相同的HTML内容
+            const weatherHTML = `<div class='weather-container' style='max-width: 350px; padding: 20px; background-color: #f8f9fa; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 0 auto;'><h3 style='color: #2c3e50; margin: 0 0 20px 0; text-align: center; font-size: 20px; font-weight: bold;'>北京 天气</h3><div style='display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;'><div style='text-align: center; flex: 1;'><div style='font-size: 48px; font-weight: bold; color: #3498db; margin-bottom: 5px;'>3°C</div><div style='font-size: 18px; color: #2c3e50;'>晴 -4~5°C</div></div><div style='font-size: 60px; color: #f39c12;'>☀️</div></div><div style='background-color: white; border-radius: 12px; padding: 15px;'><div style='display: flex; justify-content: space-around; margin-bottom: 10px;'><div style='text-align: center;'><div style='font-size: 14px; color: #6c757d; margin-bottom: 3px;'>空气质量</div><div style='font-size: 16px; color: #2c3e50; font-weight: 500;'>优 17</div></div><div style='text-align: center;'><div style='font-size: 14px; color: #6c757d; margin-bottom: 3px;'>湿度</div><div style='font-size: 16px; color: #2c3e50; font-weight: 500;'>湿度 26%</div></div><div style='text-align: center;'><div style='font-size: 14px; color: #6c757d; margin-bottom: 3px;'>风向</div><div style='font-size: 16px; color: #2c3e50; font-weight: 500;'>东北风 2级</div></div></div></div><div style='text-align: center; margin-top: 15px; font-size: 12px; color: #95a5a6;'>更新时间: 2025-12-04 11:01:47</div></div>`;
+            
+            // 测试直接设置innerHTML
+            testArea.innerHTML = weatherHTML;
+            
+            console.log('HTML内容已设置');
+            console.log('是否包含weather-container类:', weatherHTML.includes('weather-container'));
+            console.log('小写检查结果:', weatherHTML.toLowerCase().includes('weather-container'));
+        }
+        
+        // 页面加载时自动测试
+        window.onload = function() {
+            testWeatherHTML();
+        };
+    </script>
+</body>
+</html>

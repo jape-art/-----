@@ -319,10 +319,10 @@
                     const aiMessageElement = $(`#${aiMessageId}`);
                     
                     // 更新消息内容，移除打字指示器
-                    // 检查消息内容是否包含视频、音频或iframe标签
+                    // 检查消息内容是否包含视频、音频、iframe标签或特定类名
                     let aiMessageContent;
-                    if (aiResponse.message.includes('<iframe') || aiResponse.message.includes('<audio') || aiResponse.message.includes('<video') || aiResponse.message.includes('music-player') || aiResponse.message.includes('video-card')) {
-                        // 如果包含iframe、audio、video标签或music-player、video-card类，直接使用原始HTML
+                    if (aiResponse.message.toLowerCase().includes('<iframe') || aiResponse.message.toLowerCase().includes('<audio') || aiResponse.message.toLowerCase().includes('<video') || aiResponse.message.toLowerCase().includes('music-player') || aiResponse.message.toLowerCase().includes('video-card') || aiResponse.message.toLowerCase().includes('news-list') || aiResponse.message.toLowerCase().includes('news-container') || aiResponse.message.toLowerCase().includes('weather-container')) {
+                        // 如果包含iframe、audio、video标签或特定类，直接使用原始HTML
                         aiMessageContent = aiResponse.message;
                     } else {
                         // 否则转义HTML
@@ -361,11 +361,11 @@
                 cache: false,
                 timeout: 5000,
                 success: function(response) {
-                    const messageContainer = $('#message-container');
-                    
-                    // 简单的消息数量比较来判断是否需要更新
+                    // 只有当消息数量变化时才更新聊天界面，避免闪烁
                     if (response.messages.length !== lastMessagesCount) {
-                        // 只在消息数量有变化时更新UI
+                        const messageContainer = $('#message-container');
+                        
+                        // 清空并重新渲染所有消息
                         messageContainer.empty();
                         
                         response.messages.forEach(function(msg) {
@@ -375,10 +375,10 @@
                              // 使用JavaScript的toUpperCase()方法转换首字母为大写
                             
                             messageElement.addClass(isOwnMessage ? 'own-message' : 'other-message');
-                            // 检查消息内容是否包含视频、音频或iframe标签
+                            // 检查消息内容是否包含视频、音频、iframe标签或特定容器类
                             let messageContent;
-                            if (msg.message.includes('<iframe') || msg.message.includes('<audio') || msg.message.includes('<video') || msg.message.includes('music-player') || msg.message.includes('video-card')) {
-                                // 如果包含iframe、audio、video标签或music-player、video-card类，直接使用原始HTML
+                            if (msg.message.toLowerCase().includes('<iframe') || msg.message.toLowerCase().includes('<audio') || msg.message.toLowerCase().includes('<video') || msg.message.toLowerCase().includes('music-player') || msg.message.toLowerCase().includes('video-card') || msg.message.toLowerCase().includes('news-list') || msg.message.toLowerCase().includes('news-container') || msg.message.toLowerCase().includes('weather-container')) {
+                                // 如果包含iframe、audio、video标签或特定容器类，直接使用原始HTML
                                 messageContent = msg.message;
                             } else {
                                 // 否则转义HTML

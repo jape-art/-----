@@ -583,8 +583,6 @@ body::before {
     line-height: 1.5;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     position: relative;
-    white-space: pre-wrap; /* 保留换行符 */
-    text-align: left; /* 确保左对齐 */
 }
 
 .message-content::after {
@@ -1148,6 +1146,155 @@ body::before {
     border-radius: 20px;
     border: 1px solid #667eea;
     transition: all 0.3s ease;
+}
+
+.weather-container .weather-icon {
+    font-size: 60px;
+    color: #f39c12;
+}
+
+/* 天气卡片样式 */
+.weather-container {
+    max-width: 350px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.weather-container h3 {
+    color: #2c3e50;
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.weather-container .weather-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.weather-container .weather-temp {
+    text-align: center;
+    flex: 1;
+}
+
+.weather-container .weather-temp div:first-child {
+    font-size: 48px;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 5px;
+}
+
+.weather-container .weather-temp div:last-child {
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.weather-container .weather-details {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.weather-container .weather-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+.weather-container .weather-info div {
+    text-align: center;
+}
+
+.weather-container .weather-info div div:first-child {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 3px;
+}
+
+.weather-container .weather-info div div:last-child {
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.weather-container .weather-updatetime {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #95a5a6;
+}
+.weather-container h3 {
+    color: #2c3e50;
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.weather-container .weather-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.weather-container .weather-temp {
+    text-align: center;
+    flex: 1;
+}
+
+.weather-container .weather-temp div:first-child {
+    font-size: 48px;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 5px;
+}
+
+.weather-container .weather-temp div:last-child {
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.weather-container .weather-details {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.weather-container .weather-info {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 10px;
+}
+
+.weather-container .weather-info div {
+    text-align: center;
+}
+
+.weather-container .weather-info div div:first-child {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 3px;
+}
+
+.weather-container .weather-info div div:last-child {
+    font-size: 16px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+.weather-container .weather-updatetime {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #95a5a6;
 }
 
 .download-link:hover {

@@ -1,0 +1,98 @@
+2025-12-04 08:39:16	[INFO]		update data server endpoint:http://yunpan.xiaomiqiu.com:23456
+2025-12-04 08:39:16	[INFO]		Checking for update from endpoint:http://yunpan.xiaomiqiu.com:23456
+2025-12-04 08:39:16	[INFO]		start register
+2025-12-04 08:39:17	[INFO]		check update result:4.0.1
+2025-12-04 08:39:17	[INFO]		更新包链接地址:%shttps://gitee.com/ciqiu/xiaomiqiu_repository/raw/master/windows_amd64/xiaomiqiu.exe
+2025-12-04 08:39:17	[ERROR]	D:/go_workspase/src/xmq-client-golang/application/message_handler.go:248	connError:%!(EXTRA *application.ConnHandler=&{1764808757 1764808757 1764808757 false <nil> 0xc000155880 [] 0xc00008fb30})
+2025-12-04 08:39:31	[INFO]		更新准备就绪,正在自动重启应用
+2025-12-04 08:39:31	[INFO]		重启app
+2025-12-04 08:39:31	[INFO]		current exe name is:D:\佩佩聊天室\xiaomiqiu_client\windows_amd64\xiaomiqiu.exe
+2025-12-04 08:39:32	[INFO]		update data server endpoint:http://yunpan.xiaomiqiu.com:23456/checkUpdate
+2025-12-04 08:39:32	[INFO]		Checking for update from endpoint:http://yunpan.xiaomiqiu.com:23456/checkUpdate
+2025-12-04 08:39:32	[INFO]		start register
+2025-12-04 08:39:32	[INFO]		check update result:
+2025-12-04 08:39:32	[INFO]		Update available, but ignoring
+2025-12-04 08:39:32	[ERROR]	D:/go_workspase/src/xmq-client-golang/application/message_handler.go:248	connError:%!(EXTRA *application.ConnHandler=&{1764808772 1764808772 1764808772 false <nil> 0xc00026a380 [] 0xc000207c20})
+2025-12-04 08:39:36	[ERROR]	D:/go_workspase/src/xmq-client-golang/application/message_handler.go:248	connError:%!(EXTRA *application.ConnHandler=&{1764808776 1764808776 1764808776 false <nil> 0xc00026a700 [] 0xc0003ce510})
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=175)
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=4534)
+2025-12-04 08:39:51	[INFO]		get connection from pool: &{1764808791 1764808791 1764808791 true <nil> 0xc000154000 [] 0xc0001e29f0}
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=377)
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=23338)
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=401)
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel STREAM_START]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=0)
+2025-12-04 08:39:51	[INFO]		[HTTP tunnel STREAM_DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=87533)
+2025-12-04 08:39:56	[INFO]		get connection from pool: &{1764808796 1764808792 1764808796 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:39:56	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=181)
+2025-12-04 08:39:56	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=207)
+2025-12-04 08:40:03	[INFO]		get connection from pool: &{1764808796 1764808796 1764808796 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:03	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:03	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=34)
+2025-12-04 08:40:03	[INFO]		get connection from pool: &{1764808803 1764808803 1764808803 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:03	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=332)
+2025-12-04 08:40:03	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=22566)
+2025-12-04 08:40:04	[INFO]		get connection from pool: &{1764808803 1764808803 1764808803 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=289)
+2025-12-04 08:40:04	[INFO]		get connection from pool: &{1764808804 1764808804 1764808804 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=279)
+2025-12-04 08:40:04	[INFO]		get connection from pool: &{1764808804 1764808804 1764808804 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:04	[INFO]		get connection from pool: &{1764808791 1764808791 1764808791 true <nil> 0xc000154000 [] 0xc0001e29f0}
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=16)
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:04	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:07	[INFO]		get connection from pool: &{1764808805 1764808804 1764808805 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:07	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:07	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=16)
+2025-12-04 08:40:09	[INFO]		get connection from pool: &{1764808808 1764808808 1764808808 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:09	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:09	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:10	[INFO]		get connection from pool: &{1764808810 1764808809 1764808810 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=80)
+2025-12-04 08:40:10	[INFO]		get connection from pool: &{1764808810 1764808810 1764808810 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=68)
+2025-12-04 08:40:10	[INFO]		get connection from pool: &{1764808810 1764808810 1764808810 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:10	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=68)
+2025-12-04 08:40:13	[INFO]		get connection from pool: &{1764808811 1764808811 1764808811 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:14	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:14	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=68)
+2025-12-04 08:40:14	[INFO]		get connection from pool: &{1764808814 1764808814 1764808814 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:14	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:14	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:17	[INFO]		get connection from pool: &{1764808815 1764808814 1764808815 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:17	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:17	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=68)
+2025-12-04 08:40:20	[INFO]		get connection from pool: &{1764808818 1764808817 1764808818 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:20	[INFO]		get connection from pool: &{1764808805 1764808811 1764808811 true <nil> 0xc000154000 [] 0xc0001e29f0}
+2025-12-04 08:40:20	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:20	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:20	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=179)
+2025-12-04 08:40:20	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=68)
+2025-12-04 08:40:22	[INFO]		get connection from pool: &{1764808820 1764808820 1764808820 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:23	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=180)
+2025-12-04 08:40:23	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=132)
+2025-12-04 08:40:24	[INFO]		get connection from pool: &{1764808823 1764808823 1764808823 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:25	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:25	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:26	[INFO]		get connection from pool: &{1764808825 1764808825 1764808825 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:26	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=180)
+2025-12-04 08:40:26	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=132)
+2025-12-04 08:40:28	[INFO]		get connection from pool: &{1764808826 1764808826 1764808826 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:29	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=180)
+2025-12-04 08:40:29	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=132)
+2025-12-04 08:40:29	[INFO]		get connection from pool: &{1764808829 1764808829 1764808829 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:29	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=165)
+2025-12-04 08:40:29	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=90)
+2025-12-04 08:40:31	[INFO]		get connection from pool: &{1764808830 1764808830 1764808830 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:31	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=269)
+2025-12-04 08:40:31	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=17)
+2025-12-04 08:40:31	[INFO]		get connection from pool: &{1764808831 1764808831 1764808831 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:31	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=175)
+2025-12-04 08:40:31	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=4460)
+2025-12-04 08:40:31	[INFO]		get connection from pool: &{1764808831 1764808831 1764808831 true <nil> 0xc000154380 [] 0xc0003cebd0}
+2025-12-04 08:40:31	[INFO]		get connection from pool: &{1764808820 1764808831 1764808831 true <nil> 0xc000154000 [] 0xc0001e29f0}
+2025-12-04 08:40:32	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=289)
+2025-12-04 08:40:32	[INFO]		[HTTP tunnel DATA]1ofos8bqv3qc.ngrok.xiaomiqiu123.top:80->127.0.0.1:5000 <<<< msg from remoteIP:111.55.149.122 (size=279)

@@ -12,15 +12,30 @@ from concurrent.futures import ThreadPoolExecutor
 import aiohttp
 import asyncio
 from functools import lru_cache
+import sys
+import webbrowser
+import subprocess
 
-app = Flask(__name__)
+# 处理PyInstaller单文件模式的资源路径
+if getattr(sys, 'frozen', False):
+    # 单文件模式下，资源文件会被提取到临时目录
+    base_dir = sys._MEIPASS
+else:
+    # 正常模式下，使用当前目录
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+# 创建Flask应用
+app = Flask(__name__, 
+            template_folder=os.path.join(base_dir, 'templates'),
+            static_folder=os.path.join(base_dir, 'static'))
 app.secret_key = 'your-secret-key-here'  # 用于session管理
 
 # 创建线程池用于异步执行AI API调用
 executor = ThreadPoolExecutor(max_workers=5)
 
 # 从配置文件加载服务器列表
-with open('config/config.json', 'r', encoding='utf-8') as f:
+config_path = os.path.join(base_dir, 'config', 'config.json')
+with open(config_path, 'r', encoding='utf-8') as f:
     config = json.load(f)
 
 # 存储在线用户信息，格式: {user_id: {nickname: '...', last_active: datetime}}
@@ -158,7 +173,7 @@ def send_message():
         return jsonify({'success': True, 'message': user_msg_obj, 'is_ai_request': True})
     
     # 处理@电影命令
-    if '@电影' in message:
+    elif '@电影' in message:
         # 解析URL
         parts = message.split(' ', 1)
         if len(parts) > 1 and parts[1].strip():
@@ -281,15 +296,65 @@ def send_message():
                         else:
                             extra_str = ""
                         
-                        # 构建响应
-                        if weather != "未知" and temp != "未知":
-                            response = f"{city}今天的天气：{weather}，当前温度：{temp}{extra_str}"
-                        elif weather != "未知":
-                            response = f"{city}今天的天气：{weather}{extra_str}"
-                        elif temp != "未知":
-                            response = f"{city}今天的温度：{temp}{extra_str}"
+                        # 构建美观的天气卡片响应
+                        # 开始天气卡片容器
+                        weather_card = '<div class="weather-container">'
+                        # 城市标题
+                        weather_card += f'<h3>{city} 天气</h3>'
+                        # 温度和天气状况
+                        weather_card += '<div class="weather-main">'
+                        weather_card += '<div class="weather-temp">'
+                        weather_card += f'<div>{temp}</div>'
+                        weather_card += f'<div>{weather}</div>'
+                        weather_card += '</div>'
+                        
+                        # 天气图标
+                        weather_card += '<div class="weather-icon">'
+                        if '晴' in weather:
+                            weather_card += '☀️'
+                        elif '云' in weather or '阴' in weather:
+                            weather_card += '☁️'
+                        elif '雨' in weather:
+                            weather_card += '🌧️'
+                        elif '雪' in weather:
+                            weather_card += '❄️'
                         else:
-                            response = f"{city}天气信息获取失败，请稍后重试"
+                            weather_card += '💨'
+                        weather_card += '</div>'
+                        weather_card += '</div>'
+                        
+                        # 详细信息容器
+                        weather_card += '<div class="weather-details">'
+                        weather_card += '<div class="weather-info">'
+                        
+                        # 添加空气质量信息
+                        if air:
+                            weather_card += '<div>'
+                            weather_card += '<div>空气质量</div>'
+                            weather_card += f'<div>{air}</div>'
+                            weather_card += '</div>'
+                        
+                        # 添加湿度信息
+                        if humi:
+                            weather_card += '<div>'
+                            weather_card += '<div>湿度</div>'
+                            weather_card += f'<div>{humi}</div>'
+                            weather_card += '</div>'
+                        
+                        # 添加风向信息
+                        if wind_dir:
+                            weather_card += '<div>'
+                            weather_card += '<div>风向</div>'
+                            weather_card += f'<div>{wind_dir}</div>'
+                            weather_card += '</div>'
+                        
+                        # 关闭卡片
+                        weather_card += '</div>'
+                        weather_card += '</div>'
+                        weather_card += f'<div class="weather-updatetime">更新时间: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}</div>'
+                        weather_card += '</div>'
+                        
+                        response = weather_card
                     else:
                         response = f"{city}天气信息获取失败，请稍后重试"
                 else:
@@ -321,8 +386,8 @@ def send_message():
                 # 创建线程池来并行发送请求
                 def fetch_url(url):
                     try:
-                        response = requests.get(url, headers=headers, timeout=3)
-                        result = response.json()
+                        api_response = requests.get(url, headers=headers, timeout=3)
+                        result = api_response.json()
                         if result.get('code') == 200:
                             return result.get('data', [])
                     except Exception:
@@ -366,8 +431,8 @@ def send_message():
                     }
                     
                     # 发送GET请求
-                    response = requests.get(search_url, headers=headers, timeout=5)
-                    result = response.json()
+                    api_response = requests.get(search_url, headers=headers, timeout=5)
+                    result = api_response.json()
                     
                     if result.get('code') == 200:
                         music_list = result.get('data', [])
@@ -472,8 +537,8 @@ def send_message():
             # 尝试不同的参数组合直到成功
             for params in param_combinations:
                 try:
-                    response = requests.get(video_api_url, params=params, headers=headers, timeout=5)
-                    result = response.json()
+                    api_response = requests.get(video_api_url, params=params, headers=headers, timeout=5)
+                    result = api_response.json()
                     
                     # 检查API响应是否成功
                     if result.get('code') == 200 and result.get('data'):
@@ -522,37 +587,123 @@ def send_message():
             response = "@视频功能正在调试中，敬请期待！"
     
     # 处理其他特殊命令
+    # 处理@测试命令
+    elif '@测试' in message:
+        print("=== 执行@测试命令处理逻辑 ===")
+        try:
+            # 直接返回新格式的测试内容
+            response = """<div class='news-container' style='max-width: 100%; padding: 15px; background-color: #f8f9fa; border-radius: 12px;'>
+                <h3 style='color: #2c3e50; margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold;'>今日要闻</h3>
+                <div style='display: flex; flex-direction: column; gap: 15px;'>
+                    <div style='border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; background-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease;'>
+                        <div style='display: flex; align-items: center; margin-bottom: 12px;'>
+                            <div style='width: 28px; height: 28px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 10px;'>1</div>
+                            <span style='font-size: 13px; color: #6c757d;'>2025-12-04 10:00:00</span>
+                        </div>
+                        <h4 style='margin: 0 0 10px 0; color: #2c3e50; line-height: 1.5; font-size: 16px; font-weight: 600;'>测试新闻标题1</h4>
+                        <p style='margin: 0 0 15px 0; color: #495057; font-size: 14px; line-height: 1.6;'>这是一条测试新闻的摘要内容，用于测试新的新闻格式是否能正确显示。</p>
+                        <div style='display: flex; justify-content: flex-end;'>
+                            <a href='#' target='_blank' style='color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 16px; background-color: #f0f8ff; border: 1px solid #3498db; border-radius: 20px; transition: all 0.3s ease;'>
+                                <i class='fas fa-external-link-alt'></i> 查看详情
+                            </a>
+                        </div>
+                    </div>
+                    <div style='border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; background-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease;'>
+                        <div style='display: flex; align-items: center; margin-bottom: 12px;'>
+                            <div style='width: 28px; height: 28px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 10px;'>2</div>
+                            <span style='font-size: 13px; color: #6c757d;'>2025-12-04 10:15:00</span>
+                        </div>
+                        <h4 style='margin: 0 0 10px 0; color: #2c3e50; line-height: 1.5; font-size: 16px; font-weight: 600;'>测试新闻标题2</h4>
+                        <p style='margin: 0 0 15px 0; color: #495057; font-size: 14px; line-height: 1.6;'>这是另一条测试新闻的摘要内容，用于测试新的新闻格式是否能正确显示。</p>
+                        <div style='display: flex; justify-content: flex-end;'>
+                            <a href='#' target='_blank' style='color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 16px; background-color: #f0f8ff; border: 1px solid #3498db; border-radius: 20px; transition: all 0.3s ease;'>
+                                <i class='fas fa-external-link-alt'></i> 查看详情
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>"""
+        except Exception as e:
+            # 处理错误
+            print(f"@测试命令处理失败: {str(e)}")
+            response = "@测试功能正在调试中，敬请期待！"
+    
     # 处理@新闻命令
     elif '@新闻' in message:
+        print("=== 执行新的@新闻命令处理逻辑 ===")
         try:
             # 构建API请求URL
-            news_api_url = "https://v2.xxapi.cn/api/baiduhot"
+            news_api_url = "https://api.yujn.cn/api/new.php"
             headers = {
                 'User-Agent': 'xiaoxiaoapi/1.0.0'
             }
             
-            # 发送GET请求获取百度热搜新闻
-            response = requests.get(news_api_url, headers=headers, timeout=5)
+            # 发送GET请求获取新闻
+            news_response = requests.get(news_api_url, headers=headers, timeout=5)
             # 设置响应编码为UTF-8，解决乱码问题
-            response.encoding = 'utf-8'
-            result = response.json()
+            news_response.encoding = 'utf-8'
+            result = news_response.json()
             
             # 检查API响应是否成功
             if result.get('code') == 200 and result.get('data'):
                 news_list = result['data']
                 
-                # 构建新闻列表响应
-                response = ""
+                # 构建美观的新闻列表响应
+                response = """<div class='news-container' style='max-width: 100%; padding: 15px; background-color: #f8f9fa; border-radius: 12px;'>
+                    <h3 style='color: #2c3e50; margin-bottom: 20px; text-align: center; font-size: 18px; font-weight: bold;'>今日要闻</h3>
+                    <div style='display: flex; flex-direction: column; gap: 15px;'>
+                """
+                
                 for i, news in enumerate(news_list[:10], 1):  # 只显示前10条新闻
                     title = news.get('title', '')
-                    # 构建单条新闻响应
-                    response += f"{i}.{title};\n"
+                    time = news.get('time', '')
+                    brief = news.get('brief', '')[:120] + '...' if len(news.get('brief', '')) > 120 else news.get('brief', '')  # 摘要限制120字
+                    image = news.get('image', '')
+                    url = news.get('url', '')
+                    
+                    # 构建新闻卡片
+                    news_card = f"""
+                    <div style='border: 1px solid #e9ecef; border-radius: 10px; padding: 15px; background-color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.08); transition: all 0.3s ease;'>
+                        <div style='display: flex; align-items: center; margin-bottom: 12px;'>
+                            <div style='width: 28px; height: 28px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; margin-right: 10px;'>{i}</div>
+                            <span style='font-size: 13px; color: #6c757d;'>{time}</span>
+                        </div>
+                    """
+                    
+                    # 添加新闻标题
+                    news_card += f"""
+                        <h4 style='margin: 0 0 10px 0; color: #2c3e50; line-height: 1.5; font-size: 16px; font-weight: 600;'>{title}</h4>
+                    """
+                    
+                    # 添加新闻摘要
+                    news_card += f"""
+                        <p style='margin: 0 0 15px 0; color: #495057; font-size: 14px; line-height: 1.6;'>{brief}</p>
+                    """
+                    
+                    # 添加查看详情链接
+                    news_card += f"""
+                        <div style='display: flex; justify-content: flex-end;'>
+                            <a href='{url}' target='_blank' style='color: #3498db; text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 16px; background-color: #f0f8ff; border: 1px solid #3498db; border-radius: 20px; transition: all 0.3s ease;'>
+                                <i class='fas fa-external-link-alt'></i> 查看详情
+                            </a>
+                        </div>
+                    """
+                    
+                    # 关闭卡片
+                    news_card += """
+                    </div>
+                    """
+                    
+                    # 添加卡片到响应
+                    response += news_card
+                
+                response += "</div></div>"  # 关闭容器
             else:
-                response = "@新闻 获取失败，请稍后重试"
+                response = "@新闻 获取失败，请稍后重试 - 新格式测试"
         except Exception as e:
             # 处理错误
             print(f"@新闻命令处理失败: {str(e)}")
-            response = "@新闻功能正在调试中，敬请期待！"
+            response = "@新闻功能正在调试中，敬请期待 - 新格式测试！"
     
     else:
         special_commands = []  # 移除@新闻，因为它已经有专门的处理
@@ -833,13 +984,48 @@ def test_music():
     }
     return render_template('chat.html', nickname='测试用户')
 
-if __name__ == '__main__':
-    # 创建templates和static目录（如果不存在）
-    if not os.path.exists('templates'):
-        os.makedirs('templates')
-    if not os.path.exists('static/css'):
-        os.makedirs('static/css')
-    if not os.path.exists('static/js'):
-        os.makedirs('static/js')
+def open_browser():
+    """在新线程中打开浏览器"""
+    # 等待服务器启动
+    time.sleep(1)
     
+    # 尝试多种方式打开浏览器
+    url = 'http://127.0.0.1:5000'
+    try:
+        # 方式1：使用webbrowser模块
+        webbrowser.open(url)
+        print(f"已尝试打开浏览器访问: {url}")
+    except Exception as e:
+        print(f"使用webbrowser打开失败: {e}")
+        try:
+            # 方式2：使用subprocess调用系统默认浏览器
+            if sys.platform.startswith('win'):
+                # Windows
+                subprocess.Popen(f'start {url}', shell=True)
+            elif sys.platform.startswith('darwin'):
+                # macOS
+                subprocess.Popen(['open', url])
+            else:
+                # Linux
+                subprocess.Popen(['xdg-open', url])
+        except Exception as e:
+            print(f"使用subprocess打开失败: {e}")
+
+if __name__ == '__main__':
+    # 在单文件模式下，PyInstaller会自动处理资源文件，不需要创建目录
+    if not getattr(sys, 'frozen', False):
+        # 正常模式下，确保目录存在
+        if not os.path.exists(os.path.join(base_dir, 'templates')):
+            os.makedirs(os.path.join(base_dir, 'templates'))
+        if not os.path.exists(os.path.join(base_dir, 'static', 'css')):
+            os.makedirs(os.path.join(base_dir, 'static', 'css'))
+        if not os.path.exists(os.path.join(base_dir, 'static', 'js')):
+            os.makedirs(os.path.join(base_dir, 'static', 'js'))
+    
+    # 在新线程中打开浏览器
+    browser_thread = threading.Thread(target=open_browser)
+    browser_thread.daemon = True  # 设置为守护线程，主程序退出时自动结束
+    browser_thread.start()
+
+    # 启动Flask服务器
     app.run(debug=False, host='0.0.0.0', port=5000)
